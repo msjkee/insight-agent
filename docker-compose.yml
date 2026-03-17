@@ -1,17 +1,15 @@
-version: '3.8'
-
 volumes:
   db_data:
 
 services:
   db:
-    image: postgres
+    image: postgres:16
     container_name: insight-postgres
     environment:
       POSTGRES_DB: ${DB_NAME}
-      POSTGRES_USERNAME: ${DB_USERNAME}
+      POSTGRES_USER: ${DB_USERNAME}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - db_data:/var/lib/postgresql/data
