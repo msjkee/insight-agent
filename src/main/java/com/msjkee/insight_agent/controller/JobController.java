@@ -2,13 +2,13 @@ package com.msjkee.insight_agent.controller;
 
 import com.msjkee.insight_agent.model.CreateJobRequest;
 import com.msjkee.insight_agent.model.CreateJobResponse;
+import com.msjkee.insight_agent.model.GetJobByIdResponse;
 import com.msjkee.insight_agent.service.JobService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1")
@@ -21,5 +21,10 @@ public class JobController {
     @PostMapping("/jobs")
     public ResponseEntity<CreateJobResponse> createJob(@Valid CreateJobRequest urlRequest) {
         return new ResponseEntity<>(jobService.createJob(urlRequest.url()), HttpStatus.ACCEPTED);
+    }
+
+    @GetMapping("/jobs/{id}")
+    public ResponseEntity<GetJobByIdResponse> getJobById(@PathVariable UUID id) {
+        return new ResponseEntity<>(jobService.getJobById(id), HttpStatus.OK);
     }
 }

@@ -4,8 +4,12 @@ import com.msjkee.insight_agent.entity.Job;
 import com.msjkee.insight_agent.entity.JobStatus;
 import com.msjkee.insight_agent.mapper.JobMapper;
 import com.msjkee.insight_agent.model.CreateJobResponse;
+import com.msjkee.insight_agent.model.GetJobByIdResponse;
 import com.msjkee.insight_agent.repository.JobRepository;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
+
+import java.util.UUID;
 
 @Service
 public class JobService {
@@ -24,5 +28,11 @@ public class JobService {
         jobRepository.save(newJob);
 
         return jobMapper.toCreateJobResponse(newJob);
+    }
+
+    public GetJobByIdResponse getJobById(UUID id) {
+        Job found = jobRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Job Not Found"));
+
+        return jobMapper.toGetJobByIdResponse(found);
     }
 }
