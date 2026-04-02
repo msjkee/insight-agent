@@ -1,8 +1,9 @@
 package com.msjkee.insight_agent.controller;
 
-import com.msjkee.insight_agent.model.CreateJobRequest;
-import com.msjkee.insight_agent.model.CreateJobResponse;
-import com.msjkee.insight_agent.model.GetJobByIdResponse;
+import com.msjkee.insight_agent.model.request.CreateJobRequest;
+import com.msjkee.insight_agent.model.response.CreateJobResponse;
+import com.msjkee.insight_agent.model.response.GetJobByIdResponse;
+import com.msjkee.insight_agent.model.response.GetJobResultResponse;
 import com.msjkee.insight_agent.service.JobService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -19,12 +20,19 @@ public class JobController {
     }
 
     @PostMapping("/jobs")
-    public ResponseEntity<CreateJobResponse> createJob(@Valid CreateJobRequest urlRequest) {
+    public ResponseEntity<CreateJobResponse> createJob(@Valid @RequestBody CreateJobRequest urlRequest) {
         return new ResponseEntity<>(jobService.createJob(urlRequest.url()), HttpStatus.ACCEPTED);
     }
 
+    // Getting Status (progress)
     @GetMapping("/jobs/{id}")
     public ResponseEntity<GetJobByIdResponse> getJobById(@PathVariable UUID id) {
         return new ResponseEntity<>(jobService.getJobById(id), HttpStatus.OK);
+    }
+
+    // Getting Notes (when ready)
+    @GetMapping("/jobs/{id}/result")
+    public ResponseEntity<GetJobResultResponse> getJobResult(@PathVariable UUID id) {
+        return new ResponseEntity<>(jobService.getJobResult(id), HttpStatus.OK);
     }
 }

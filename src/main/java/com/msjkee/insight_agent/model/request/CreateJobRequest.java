@@ -1,4 +1,4 @@
-package com.msjkee.insight_agent.model;
+package com.msjkee.insight_agent.model.request;
 
 import jakarta.validation.constraints.NotBlank;
 

@@ -2,9 +2,11 @@ package com.msjkee.insight_agent.service;
 
 import com.msjkee.insight_agent.entity.Job;
 import com.msjkee.insight_agent.entity.JobStatus;
+import com.msjkee.insight_agent.exception.JobNotReadyException;
 import com.msjkee.insight_agent.mapper.JobMapper;
-import com.msjkee.insight_agent.model.CreateJobResponse;
-import com.msjkee.insight_agent.model.GetJobByIdResponse;
+import com.msjkee.insight_agent.model.response.CreateJobResponse;
+import com.msjkee.insight_agent.model.response.GetJobByIdResponse;
+import com.msjkee.insight_agent.model.response.GetJobResultResponse;
 import com.msjkee.insight_agent.repository.JobRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
@@ -34,5 +36,15 @@ public class JobService {
         Job found = jobRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Job Not Found"));
 
         return jobMapper.toGetJobByIdResponse(found);
+    }
+
+    public GetJobResultResponse getJobResult(UUID id) {
+        Job found = jobRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Job Not Found"));
+
+        if (found.getStatus() != JobStatus.DONE) {
+            throw new JobNotReadyException("Job Not Ready Yet");
+        }
+
+        return jobMapper.toGetJobResultResponse(found);
     }
 }

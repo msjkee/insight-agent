@@ -1,4 +1,4 @@
-package com.msjkee.insight_agent.model;
+package com.msjkee.insight_agent.model.response;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.msjkee.insight_agent.entity.JobStatus;

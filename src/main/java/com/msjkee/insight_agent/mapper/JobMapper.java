@@ -1,12 +1,13 @@
 package com.msjkee.insight_agent.mapper;
 
 import com.msjkee.insight_agent.entity.Job;
-import com.msjkee.insight_agent.model.CreateJobResponse;
-import com.msjkee.insight_agent.model.GetJobByIdResponse;
+import com.msjkee.insight_agent.model.response.CreateJobResponse;
+import com.msjkee.insight_agent.model.response.GetJobByIdResponse;
+import com.msjkee.insight_agent.model.response.GetJobResultResponse;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
-@Mapper
+@Mapper(componentModel = "spring")
 public interface JobMapper {
     // Job to CreateJobResponse
     @Mapping(source = "id", target = "id")
@@ -19,4 +20,8 @@ public interface JobMapper {
     @Mapping(source = "status", target = "status")
     @Mapping(source = "updatedAt", target = "updatedAt")
     GetJobByIdResponse toGetJobByIdResponse(Job job);
+
+    @Mapping(source = "id", target = "id")
+    @Mapping(source = "status", target = "status")
+    GetJobResultResponse toGetJobResultResponse(Job job);
 }
